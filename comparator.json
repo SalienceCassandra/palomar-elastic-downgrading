@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Elastic.fixed_tests",
+    "Elastic.row_tests",
+    "Elastic.zero_tests",
+    "Elastic.minimal_budget_supports",
+    "Elastic.uniform_budget_tests"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

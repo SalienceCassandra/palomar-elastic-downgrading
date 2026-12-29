@@ -1,0 +1,185 @@
+version: v0.4
+project:
+  name: Sharp local tests for shared integer answers under a budget
+  description: Rows specify lower bounds on a common nonnegative integer vector. Under one downward-closed
+    policy, the smallest sufficient test size equals the maximum support of a coordinatewise
+    minimal rejected vector, taking zero for an empty maximum. We characterize the change when
+    the policy is supplied by a row. For a linear budget we classify all realizable minimal
+    supports and derive a single ordered prefix giving the exact cutoff for every budget.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  msc2020:
+  - 06A12
+  - 52A35
+  - 90C10
+sources:
+- title: Filter classes of upsets of distributive lattices
+  authors:
+  - Adam Přenosil
+  type: paper
+  id: https://arxiv.org/abs/2111.09806v2
+  location: Section 2.1, pages 3–4, n-filters and their order duals
+  relationship: adapts
+  note: The small-subfamily condition for a fixed policy is the n-ideal condition on a product
+    of chains, with our explicit empty-subfamily convention. We specialize that mathematical
+    framework, compute the sharp order by minimal support and prove an additional result for
+    row-dependent policies. The cited paper is not asserted to contain the specific knapsack
+    formula.
+- title: Helly systems and certificates in optimization
+  authors:
+  - Amitabh Basu
+  - Tongtong Chen
+  - Michele Conforti
+  - Hongyi Jiang
+  type: paper
+  id: https://arxiv.org/abs/2111.05225
+  location: Section 3, critical families and Helly numbers
+  relationship: background
+  note: The purpose here is to calculate a certificate size for a prescribed family of tests.
+- title: 'Dual-Bounded Generating Problems: Efficient and Inefficient Points for Discrete Probability
+    Distributions and Sparse Boxes for Multidimensional Data'
+  authors:
+  - Leonid Khachiyan
+  - Endre Boros
+  - Khaled Elbassioni
+  - Vladimir Gurvich
+  - Kazuhisa Makino
+  type: paper
+  id: https://www.keisu.t.u-tokyo.ac.jp/data/2007/METR07-24.pdf
+  location: Section 2, equation (3) and Theorem 3
+  relationship: background
+  note: Related theory of minimal infeasible integer vectors for monotone separable constraints
+    on finite boxes.
+- title: Cover and Pack Inequalities for (Mixed) Integer Programming
+  authors:
+  - Alper Atamtürk
+  type: paper
+  id: https://atamturk.ieor.berkeley.edu/pubs/_published/aor139-2005.pdf
+  location: Section 5, integer knapsack covers
+  relationship: background
+  note: Compare deletion-minimal covers with prescribed bounds. Here the multiplicities are
+    allowed to vary.
+status:
+  scope: The five independent statements concern finite families with natural-valued demands.
+    Policies must be downward closed. No a priori multiplicity limits are imposed in the price
+    formula. No literature result is an axiom.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Elastic.fixed_tests
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Elastic.row_tests
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Elastic.zero_tests
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Elastic.minimal_budget_supports
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Elastic.uniform_budget_tests
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: Codex
+    tool_setup: Lean 4.37.1, Mathlib, Lake, Python, literature search and separate agent work
+      on proof modules and independent finite checks.
+    prompting_notes: Investigate earlier downgrading results against the literature, refine
+      a precise shared-budget question, derive sharp converse witnesses, formalize in Lean and
+      prepare a standalone comparison project.
+  notes: Cassandra Gustafson directed the Elastic Mathematics program and requested the theory,
+    formalization, stress tests and literature comparison. AI systems proposed the precise extension,
+    developed its mathematical arguments, wrote the Lean proofs and scripts, conducted the searches
+    and drafted the exposition. No authorship is assigned to an AI system.
+fidelity:
+  divergences: The order-dual formulation in the first source motivates the local property.
+    Empty tests are included explicitly. The new scope is a product of natural number chains,
+    unrestricted rows are allowed and the fixed-budget prices are nonnegative integers. This
+    is not a formalization of the full general lattice or optimization theories in the sources.
+review:
+  status: unchecked
+  notes: Local builds and machine checks are automated. No independent human expert review,
+    source-author endorsement or priority certification is claimed.
+acknowledgements: The earlier Elastic Downgrading project motivated the question of shared budgets.
+  These proofs use Lean and Mathlib directly, with no dependency on that private project. References
+  identify the conceptual antecedents.
+alignment:
+  namespace: Elastic
+  statements:
+  - source: Theorem 1, fixed-policy width
+    lean: Elastic.fixed_tests
+    module: Solution
+    status: proved
+    note: One answer for every demand, with a single downward-closed policy. The sharp test
+      criterion counts positive entries in coordinatewise minimal rejected vectors.
+  - source: Theorem 2, positive test sizes
+    lean: Elastic.row_tests
+    module: Solution
+    status: proved
+    note: The exact shift for families of downward-closed policies allows every row to have
+      a separate restriction or no restriction. It covers each positive test size.
+  - source: Theorem 2, unrestricted boundary
+    lean: Elastic.zero_tests
+    module: Solution
+    status: proved
+    note: Zero-row testing works precisely when every allowed policy is unrestricted. This also
+      treats an empty class of policies.
+  - source: Theorem 3, support classification
+    lean: Elastic.minimal_budget_supports
+    module: Solution
+    status: proved
+    note: For a positive support with unbounded natural multiplicities, deleting a cheapest
+      unit price gives the exact test. The empty support and supports containing a free coordinate
+      are excluded.
+  - source: Theorem 4, ordered prefix
+    lean: Elastic.uniform_budget_tests
+    module: Solution
+    status: proved
+    note: Either there are at most k positive prices or one lightest prefix of length k+1 determines
+      the strict cutoff for all budgets simultaneously. Equal prices are permitted.
