@@ -1,0 +1,6 @@
+fixed_intersections 1838
+fixed_policies 53
+mixed_intersections 17087974
+mixed_policy_classes 330
+mixed_zero_cases 8
+PASS. Every finite-grid rule was checked by intersections of admissible output sets.
