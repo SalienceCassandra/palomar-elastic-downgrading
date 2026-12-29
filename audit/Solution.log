@@ -1,0 +1,5 @@
+'Elastic.fixed_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elastic.row_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elastic.zero_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elastic.minimal_budget_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elastic.uniform_budget_tests' depends on axioms: [propext, Classical.choice, Quot.sound]

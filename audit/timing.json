@@ -1,0 +1,17 @@
+{
+  "comparison": {
+    "returncode": 0,
+    "sampled_process_tree_peak_KiB": 292212,
+    "seconds": 7.591
+  },
+  "export-Challenge": {
+    "returncode": 0,
+    "sampled_process_tree_peak_KiB": 1898104,
+    "seconds": 4.103
+  },
+  "export-Solution": {
+    "returncode": 0,
+    "sampled_process_tree_peak_KiB": 1972376,
+    "seconds": 3.02
+  }
+}

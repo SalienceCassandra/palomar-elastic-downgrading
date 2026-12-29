@@ -1,0 +1,34 @@
+{
+  "about": "Synthetic controls testing the checker only. Cases do not depend on either automata formalization.",
+  "challenge": "module\npublic theorem Check.exampleTarget (n : Nat) : n + 0 = n := by sorry\n",
+  "cases": {
+    "valid": {
+      "actual": "accepted",
+      "expected": "accepted",
+      "status": 0,
+      "phase": null,
+      "solution": "module\npublic theorem Check.exampleTarget (n : Nat) : n + 0 = n := Nat.add_zero n"
+    },
+    "wrong-type": {
+      "actual": "failure",
+      "expected": "failure",
+      "status": 1,
+      "phase": "compare_statements",
+      "solution": "module\npublic theorem Check.exampleTarget (n : Nat) : n = n := rfl"
+    },
+    "proof-hole": {
+      "actual": "failure",
+      "expected": "failure",
+      "status": 1,
+      "phase": "check_axioms",
+      "solution": "module\npublic theorem Check.exampleTarget (n : Nat) : n + 0 = n := by sorry"
+    },
+    "extra-axiom": {
+      "actual": "failure",
+      "expected": "failure",
+      "status": 1,
+      "phase": "check_axioms",
+      "solution": "module\npublic axiom toyUnknown (n : Nat) : n + 0 = n\npublic theorem Check.exampleTarget (n : Nat) : n + 0 = n := toyUnknown n"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+⚠ [1720/1735] Built Challenge (1.1s)
+warning: Challenge.lean:21:8: declaration uses `sorry`
+warning: Challenge.lean:33:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:61:8: declaration uses `sorry`
+warning: Challenge.lean:73:8: declaration uses `sorry`
+✔ [1725/1749] Built Width (1.2s)
+✔ [1962/1976] Built Anchored (1.1s)
+✔ [1964/1976] Built Prices (1.4s)
+✔ [1966/1976] Built Boundary (758ms)
+✔ [1968/1976] Built SortedPrices (762ms)
+✔ [1970/1976] Built Minimal (841ms)
+✔ [1972/1976] Built PrefixExists (904ms)
+ℹ [1974/1976] Built Solution (722ms)
+info: Solution.lean:91:0: 'Elastic.fixed_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:92:0: 'Elastic.row_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:93:0: 'Elastic.zero_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:94:0: 'Elastic.minimal_budget_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:95:0: 'Elastic.uniform_budget_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1976 jobs).

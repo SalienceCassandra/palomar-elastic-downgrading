@@ -1,0 +1,16 @@
+PalomarSubmission parser snapshot 4c7792e7e9c6f18ecca39492492cdfa99bc32215
+v0.4 schema SHA256 25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce
+PASS schema v0.4, provenance source-based substantive-development
+PASS statement texts, five explicit goals, challenge bounds, licence header, module headers and proof source token scan
+locality rejected duplicate key formalization.invalid_yaml
+locality rejected missing title formalization.invalid_field
+locality rejected missing review formalization.invalid_field
+locality rejected unknown arXiv category formalization.invalid_field
+locality rejected no maintainer formalization.invalid_field
+locality rejected mixed provenance formalization.invalid_field
+locality rejected no automation method formalization.invalid_field
+locality negative controls rejected 7 of 7
+SHA256 locality/formalization.yaml 32bd5910637603dc0891edcf743c3f8f357957e25a48708003fba4f1e81b029f
+SHA256 locality/comparator.json 3eeee3041c13f604e843d2c5eed0d3497e4ed25615ddcf148de6534a9700dae5
+SHA256 locality/README.md d669ae7335f5be09012f8aa68e7ce1cc1324e81ac047a0fcc52fe97bd98221b1
+PASS for the local checks listed. No registry run, licence detector, proof or checker execution in this script.
